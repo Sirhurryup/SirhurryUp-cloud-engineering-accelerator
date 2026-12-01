@@ -19,3 +19,10 @@ jobs:
         run: ls -la
       - name: Build Docker image
         run: docker build -t northstar-flask:ci 03-containerized-application
+      - name: Start Docker container
+        run: docker run -d --name northstar-ci -p 8000:8000 northstar-flask:ci
+      - name: Verify application health
+        run: curl -f --retry 5 --retry-delay 2 --retry-connrefused http://localhost:8000/health
+      - name: Cleanup Docker container
+        if: always() 
+        run: docker rm -f northstar-ci || true 
