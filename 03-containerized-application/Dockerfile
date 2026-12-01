@@ -1,7 +1,5 @@
-FROM python:3.11-slim 
-RUN apt-get update && \
-    apt-get upgrade -y && \
-    rm -rf /var/lib/apt/lists/*
+FROM python:3.11-alpine
+RUN apk upgrade --no-cache
 WORKDIR /app
 COPY requirements.txt .
 RUN python -m pip install --no-cache-dir --upgrade setuptools
