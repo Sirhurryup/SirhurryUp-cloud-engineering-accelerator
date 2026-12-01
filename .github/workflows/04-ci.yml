@@ -28,4 +28,11 @@ jobs:
         run: docker logs northstar-ci
       - name: Cleanup Docker container
         if: always() 
-        run: docker rm -f northstar-ci || true 
+        run: docker rm -f northstar-ci || true
+      - name: Scan Docker image
+        uses: aquasecurity/trivy-action@0.33.1
+        with:
+          image-ref: 'northstar-flask:ci'
+          format: 'table'
+          exit-code: '1'
+          severity: 'HIGH,CRITICAL'
