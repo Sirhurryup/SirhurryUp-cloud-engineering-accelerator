@@ -10,10 +10,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Verify runner environment
         run: uname -a
       - name: Working directory
         run: pwd
       - name: List directory contents
         run: ls -la
+      - name: Build Docker image
+        run: docker build -t northstar-flask:ci 03-containerized-application
