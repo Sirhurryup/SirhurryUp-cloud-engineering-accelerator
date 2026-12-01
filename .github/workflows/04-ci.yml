@@ -1,0 +1,17 @@
+name: Northstar CI
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify runner environment
+        run: uname -a
+      - name: Working directory
+        run: pwd
+      - name: List directory contents
+        run: ls -la
