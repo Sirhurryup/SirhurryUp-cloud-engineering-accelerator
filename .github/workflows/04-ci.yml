@@ -39,17 +39,22 @@ jobs:
           format: 'table'
           exit-code: '1'
           severity: 'HIGH,CRITICAL'
-      - name: Configure AWS credentials 
+      - name: Configure AWS credentials
+        if: vars.AWS_PUBLISH_ENABLED == 'true' 
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::560450144373:role/NorthstarGitHubActionsRole
           aws-region: us-east-1
-      - name: Verify AWS identity 
+      - name: Verify AWS identity
+        if: vars.AWS_PUBLISH_ENABLED == 'true'  
         run: aws sts get-caller-identity
       - name: Authenticate Docker to Amazon ECR
+        if: vars.AWS_PUBLISH_ENABLED == 'true' 
         run: |
           aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 560450144373.dkr.ecr.us-east-1.amazonaws.com
       - name: Tag Docker image
+        if: vars.AWS_PUBLISH_ENABLED == 'true' 
         run: docker tag northstar-flask:ci 560450144373.dkr.ecr.us-east-1.amazonaws.com/northstar-flask:${{ github.sha }}
       - name: Publish Docker image to ECR
+        if: vars.AWS_PUBLISH_ENABLED == 'true' 
         run: docker push 560450144373.dkr.ecr.us-east-1.amazonaws.com/northstar-flask:${{ github.sha }}
