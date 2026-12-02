@@ -44,6 +44,12 @@ jobs:
         with:
           role-to-assume: arn:aws:iam::560450144373:role/NorthstarGitHubActionsRole
           aws-region: us-east-1
-
       - name: Verify AWS identity 
         run: aws sts get-caller-identity
+      - name: Authenticate Docker to Amazon ECR
+        run: |
+          aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 560450144373.dkr.ecr.us-east-1.amazonaws.com
+      - name: Tag Docker image
+        run: docker tag northstar-flask:ci 560450144373.dkr.ecr.us-east-1.amazonaws.com/northstar-flask:${{ github.sha }}
+      - name: Publish Docker image to ECR
+        run: docker push 560450144373.dkr.ecr.us-east-1.amazonaws.com/northstar-flask:${{ github.sha }}
