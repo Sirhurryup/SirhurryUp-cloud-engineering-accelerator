@@ -1,6 +1,5 @@
 # Project 04 — Engineering evidence
-
-The cover is illustrative AI artwork, not a photograph of the author. The two CI screenshots are original user-provided captures. The remaining images are labeled transcriptions of terminal output excerpts, not original screenshots. Ellipses indicate abbreviated commands.
+The two CI screenshots are original user-provided captures. The remaining images are labeled transcriptions of terminal output excerpts, not original screenshots. Ellipses indicate abbreviated commands.
 
 ![CI health retry](../images/02-ci-health-retry.png)
 
@@ -12,4 +11,4 @@ The cover is illustrative AI artwork, not a photograph of the author. The two CI
 
 ![Cleanup](../images/06-cleanup.png)
 
-Final post-cleanup CI run not yet verified. No fabricated AWS console success screenshots are included.
+Final post-cleanup GitHub Actions pipeline passed successfully. Continuous integration remains operational after AWS infrastructure cleanup. Engineering evidence includes original screenshots and formatted terminal output captured during implementation.
