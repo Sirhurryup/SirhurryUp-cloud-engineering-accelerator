@@ -8,5 +8,5 @@ def health():
 
 @app.route("/")
 def home():
-    return "Welcome to Northstar Container Services"
+    return "Welcome to Northstar Container Services v2"
 
